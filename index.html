@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Find Your Perfect Self-Help Book</title>
+<style>
+  /* Reset & base */
+  * {
+    box-sizing: border-box;
+  }
+  body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+    color: #333;
+    margin: 0;
+    padding: 20px;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+  .container {
+    background: #fff;
+    max-width: 500px;
+    width: 100%;
+    padding: 30px 40px;
+    border-radius: 15px;
+    box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+    overflow: hidden;
+  }
+  h1 {
+    margin-bottom: 10px;
+    color: #222;
+    font-weight: 700;
+    font-size: 1.9rem;
+    text-align: center;
+  }
+  p.lead {
+    text-align: center;
+    color: #555;
+    font-size: 1.05rem;
+    margin-bottom: 30px;
+  }
+
+  /* Form styles */
+  form {
+    display: flex;
+    flex-direction: column;
+  }
+  label {
+    margin-bottom: 6px;
+    font-weight: 600;
+    color: #444;
+  }
+  input[type="text"],
+  input[type="email"],
+  select {
+    padding: 12px 15px;
+    font-size: 1rem;
+    border: 2px solid #ddd;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    transition: border-color 0.3s ease;
+  }
+  input[type="text"]:focus,
+  input[type="email"]:focus,
+  select:focus {
+    outline: none;
+    border-color: #6a11cb;
+    box-shadow: 0 0 8px rgba(106,17,203,0.4);
+  }
+  button {
+    background: #6a11cb;
+    color: white;
+    border: none;
+    padding: 15px;
+    font-size: 1.1rem;
+    border-radius: 10px;
+    cursor: pointer;
+    font-weight: 700;
+    transition: background-color 0.3s ease;
+    box-shadow: 0 6px 15px rgba(106,17,203,0.5);
+  }
+  button:hover {
+    background: #4e0cbf;
+    box-shadow: 0 8px 20px rgba(78,12,191,0.7);
+  }
+
+  /* Result styles */
+  .result {
+    margin-top: 30px;
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .result.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  .result h2 {
+    margin-top: 0;
+    font-size: 1.6rem;
+    text-align: center;
+  }
+  .result p {
+    font-size: 1.1rem;
+    line-height: 1.5;
+    margin-bottom: 20px;
+    text-align: center;
+  }
+  .recommendation-list {
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+  }
+  .recommendation {
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: 0 4px 10px rgba(106,17,203,0.15);
+  }
+  .recommendation.featured {
+    background: #6a11cb;
+    color: white;
+    box-shadow: 0 8px 16px rgba(106,17,203,0.4);
+  }
+  .recommendation h3,
+  .recommendation.featured h3 {
+    margin-top: 0;
+  }
+  .recommendation.featured h3 {
+    font-weight: 700;
+  }
+  .recommendation p {
+    margin-bottom: 15px;
+  }
+  .recommendation a {
+    display: inline-block;
+    padding: 12px 25px;
+    border-radius: 8px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: background-color 0.3s ease;
+  }
+  .recommendation.featured a {
+    background: white;
+    color: #6a11cb;
+  }
+  .recommendation.featured a:hover {
+    background: #ddd;
+  }
+  .recommendation:not(.featured) a {
+    background: #6a11cb;
+    color: white;
+  }
+  .recommendation:not(.featured) a:hover {
+    background: #4e0cbf;
+  }
+  .result small {
+    display: block;
+    margin-top: 20px;
+    color: #555;
+    font-style: italic;
+    text-align: center;
+  }
+
+  /* Hidden sections */
+  .hidden {
+    display: none;
+  }
+
+  /* Animation: slide in from bottom */
+  .slide-in {
+    animation: slideInUp 0.8s ease forwards;
+  }
+  @keyframes slideInUp {
+    0% {
+      opacity: 0;
+      transform: translateY(40px);
+    }
+    100% {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+</style>
+</head>
+<body>
+
+<div class="container" role="main" aria-label="Self-help book quiz landing page">
+
+  <h1>Find Your Perfect Self-Help Book</h1>
+  <p class="lead">Take this quick 2-minute quiz and get a personalized book recommendation — plus exclusive bonuses on Alex Hormozi’s latest book!</p>
+
+  <section id="lead-capture" aria-labelledby="lead-capture-header">
+    <h2 id="lead-capture-header">Step 1: Enter Your Details</h2>
+    <form
+      id="leadForm"
+      action="https://assets.mailerlite.com/jsonp/1727864/forms/162430887693125628/subscribe"
+      method="POST"
+      novalidate
+    >
+      <p id="lead-form-desc" class="sr-only">Enter your name and email to start the quiz.</p>
+      <label for="name">Name</label>
+      <input type="text" id="name" name="fields[name]" autocomplete="name" required aria-required="true" />
+      
+      <label for="email">Email</label>
+      <input type="email" id="email" name="fields[email]" autocomplete="email" required aria-required="true" />
+      
+      <button type="submit" aria-label="Start Quiz">Start Quiz</button>
+    </form>
+  </section>
+
+  <section id="quiz-section" class="hidden" aria-labelledby="quiz-header">
+    <h2 id="quiz-header">Step 2: Answer These Questions</h2>
+    <form id="quizForm" novalidate>
+      <!-- quiz questions unchanged -->
+      <!-- ... (same as your original quiz questions) ... -->
+
+      <button type="submit" aria-label="See Your Result">See Your Result</button>
+    </form>
+  </section>
+
+  <section id="result" class="result hidden" aria-live="polite" aria-atomic="true"></section>
+</div>
+
+<script>
+  // On page load, check if URL hash is "#quiz" to show quiz form directly
+  window.addEventListener('load', () => {
+    if (window.location.hash === '#quiz') {
+      document.getElementById('lead-capture').classList.add('hidden');
+      const quizSection = document.getElementById('quiz-section');
+      quizSection.classList.remove('hidden');
+      quizSection.classList.add('slide-in');
+    }
+  });
+
+  // Keep your existing quiz handling logic intact:
+  const quizForm = document.getElementById('quizForm');
+  const leadCapture = document.getElementById('lead-capture');
+  const quizSection = document.getElementById('quiz-section');
+  const resultDiv = document.getElementById('result');
+
+  let userName = '';
+  let userEmail = '';
+
+  const booksByOutcome = {
+    /* your booksByOutcome data here (unchanged) */
+  };
+
+  quizForm.addEventListener('submit', e => {
+    e.preventDefault();
+
+    const answers = [
+      quizForm.q1.value,
+      quizForm.q2.value,
+      quizForm.q3.value,
+      quizForm.q4.value,
+      quizForm.q5.value,
+    ];
+
+    if (answers.includes('')) {
+      alert('Please answer all questions.');
+      return;
+    }
+
+    const tally = { A: 0, B: 0, C: 0, D: 0 };
+    answers.forEach(ans => {
+      tally[ans] = (tally[ans] || 0) + 1;
+    });
+
+    const maxAnswer = Object.keys(tally).reduce((a, b) => (tally[a] >= tally[b] ? a : b));
+
+    const recommendations = booksByOutcome[maxAnswer];
+
+    let html = `<h2>Your Book Recommendations</h2>
+    <p>Hi ${userName}, based on your answers, here are 3 books to help you grow. Don’t miss the featured pick (hint: it’s Alex Hormozi’s book!)</p>
+    <div class="recommendation-list">`;
+
+    recommendations.forEach(book => {
+      if (book.featured) {
+        html += `
+          <div class="recommendation featured">
+            <h3>⭐ ${book.title}</h3>
+            <p>${book.desc}</p>
+            <a href="${book.link}" target="_blank" rel="noopener noreferrer" aria-label="Get your copy of ${book.title}">Get This Book</a>
+          </div>
+        `;
+      } else {
+        html += `
+          <div class="recommendation">
+            <h4>${book.title}</h4>
+            <p>${book.desc}</p>
+            <a href="${book.link}" target="_blank" rel="noopener noreferrer" aria-label="Get your copy of ${book.title}">Get This Book</a>
+          </div>
+        `;
+      }
+    });
+
+    html += `<small>Thanks for taking the quiz! Check your email for exclusive bonuses and more.</small></div>`;
+
+    quizSection.classList.add('hidden');
+    resultDiv.innerHTML = html;
+    resultDiv.classList.remove('hidden');
+    resultDiv.classList.add('visible', 'slide-in');
+  });
+</script>
+
+</body>
+</html>
