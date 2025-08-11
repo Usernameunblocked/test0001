@@ -196,8 +196,6 @@
     <h2 id="lead-capture-header">Step 1: Enter Your Details</h2>
     <form
       id="leadForm"
-      action="https://assets.mailerlite.com/jsonp/1727864/forms/162430887693125628/subscribe"
-      method="POST"
       novalidate
     >
       <p id="lead-form-desc" class="sr-only">Enter your name and email to start the quiz.</p>
@@ -214,8 +212,50 @@
   <section id="quiz-section" class="hidden" aria-labelledby="quiz-header">
     <h2 id="quiz-header">Step 2: Answer These Questions</h2>
     <form id="quizForm" novalidate>
-      <!-- quiz questions unchanged -->
-      <!-- ... (same as your original quiz questions) ... -->
+      <label for="q1">What’s your main goal right now?</label>
+      <select id="q1" name="q1" required aria-required="true">
+        <option value="">Select...</option>
+        <option value="A">Level up my business and income</option>
+        <option value="B">Improve mental clarity and habits</option>
+        <option value="C">Boost confidence and mindset</option>
+        <option value="D">Find practical productivity hacks</option>
+      </select>
+
+      <label for="q2">How do you prefer to learn?</label>
+      <select id="q2" name="q2" required aria-required="true">
+        <option value="">Select...</option>
+        <option value="A">Real-world business case studies</option>
+        <option value="B">Science-backed psychology tips</option>
+        <option value="C">Motivational stories & mindset coaching</option>
+        <option value="D">Step-by-step actionable advice</option>
+      </select>
+
+      <label for="q3">What’s your biggest challenge?</label>
+      <select id="q3" name="q3" required aria-required="true">
+        <option value="">Select...</option>
+        <option value="A">Scaling a business or side hustle</option>
+        <option value="B">Staying consistent with habits</option>
+        <option value="C">Overcoming self-doubt</option>
+        <option value="D">Managing time and energy better</option>
+      </select>
+
+      <label for="q4">How much time do you want to spend reading daily?</label>
+      <select id="q4" name="q4" required aria-required="true">
+        <option value="">Select...</option>
+        <option value="A">I’m all in, give me the deep stuff</option>
+        <option value="B">15–30 minutes, practical and quick</option>
+        <option value="C">Just the highlights and motivation</option>
+        <option value="D">Quick wins I can apply now</option>
+      </select>
+
+      <label for="q5">Which vibe do you resonate with most?</label>
+      <select id="q5" name="q5" required aria-required="true">
+        <option value="">Select...</option>
+        <option value="A">Straight talk, no fluff, business-focused</option>
+        <option value="B">Scientific and thoughtful</option>
+        <option value="C">Inspirational and high energy</option>
+        <option value="D">Practical and productivity-focused</option>
+      </select>
 
       <button type="submit" aria-label="See Your Result">See Your Result</button>
     </form>
@@ -226,84 +266,191 @@
 
 <script>
   // On page load, check if URL hash is "#quiz" to show quiz form directly
-  window.addEventListener('load', () => {
-    if (window.location.hash === '#quiz') {
-      document.getElementById('lead-capture').classList.add('hidden');
-      const quizSection = document.getElementById('quiz-section');
-      quizSection.classList.remove('hidden');
-      quizSection.classList.add('slide-in');
+window.addEventListener('load', () => {
+  if (window.location.hash === '#quiz') {
+    document.getElementById('lead-capture').classList.add('hidden');
+    const quizSection = document.getElementById('quiz-section');
+    quizSection.classList.remove('hidden');
+    quizSection.classList.add('slide-in');
+  }
+});
+
+const leadForm = document.getElementById('leadForm');
+const quizForm = document.getElementById('quizForm');
+const leadCapture = document.getElementById('lead-capture');
+const quizSection = document.getElementById('quiz-section');
+const resultDiv = document.getElementById('result');
+
+let userName = '';
+let userEmail = '';
+
+// Your booksByOutcome data here (keep unchanged)
+const booksByOutcome = {
+  A: [
+    {
+      title: "Alex Hormozi's Latest Book",
+      desc: "Level up your business and income with no-fluff strategies.",
+      link: "https://shop.acquisition.com/pages/register?via=rynmcs",
+      featured: true
+    },
+    {
+      title: "Scaling Up by Verne Harnish",
+      desc: "Master the Rockefeller habits to scale your business.",
+      link: "https://www.amazon.com.au/Scaling-Up-Build-Meaningful-Business/dp/0986019526"
+    },
+    {
+      title: "The Lean Startup by Eric Ries",
+      desc: "Innovative approach for building businesses fast.",
+      link: "https://www.amazon.com.au/Lean-Startup-Eric-Ries/dp/0307887898"
+    }
+  ],
+  B: [
+    {
+      title: "Alex Hormozi's Latest Book",
+      desc: "Level up your business and income with no-fluff strategies.",
+      link: "https://shop.acquisition.com/pages/register?via=rynmcs",
+      featured: true
+    },
+    {
+      title: "Atomic Habits by James Clear",
+      desc: "Improve your mental clarity and habits with this science-backed classic.",
+      link: "https://www.amazon.com.au/Atomic-Habits-Proven-Build-Break/dp/0735211299"
+    },
+    {
+      title: "The Power of Habit by Charles Duhigg",
+      desc: "Understand the science of habit formation.",
+      link: "https://www.amazon.com.au/Power-Habit-What-Life-Business/dp/081298160X"
+    }
+  ],
+  C: [
+    {
+      title: "Alex Hormozi's Latest Book",
+      desc: "Level up your business and income with no-fluff strategies.",
+      link: "https://shop.acquisition.com/pages/register?via=rynmcs",
+      featured: true
+    },
+    {
+      title: "You Are a Badass by Jen Sincero",
+      desc: "Boost your confidence and mindset with this motivational read.",
+      link: "https://www.amazon.com.au/You-Are-Badass%C2%AE-Doubting-Greatness/dp/0762447699"
+    },
+    {
+      title: "The Subtle Art of Not Giving a F*ck by Mark Manson",
+      desc: "A counterintuitive approach to living a better life.",
+      link: "https://www.amazon.com.au/Subtle-Art-Not-Giving-Counterintuitive/dp/0062457713"
+    }
+  ],
+  D: [
+    {
+      title: "Alex Hormozi's Latest Book",
+      desc: "Level up your business and income with no-fluff strategies.",
+      link: "https://shop.acquisition.com/pages/register?via=rynmcs",
+      featured: true
+    },
+    {
+      title: "Deep Work by Cal Newport",
+      desc: "Discover practical productivity hacks and focus techniques.",
+      link: "https://www.amazon.com.au/Deep-Work-Cal-Newport/dp/1455586692"
+    },
+    {
+      title: "Getting Things Done by David Allen",
+      desc: "Master the art of stress-free productivity.",
+      link: "https://www.amazon.com.au/Getting-Things-Done-David-Allen/dp/0142000280"
+    }
+  ]
+};
+
+leadForm.addEventListener('submit', async e => {
+  e.preventDefault();
+
+  userName = leadForm.name.value.trim();
+  userEmail = leadForm.email.value.trim();
+
+  if (!userName || !userEmail) {
+    alert('Please enter your name and email.');
+    return;
+  }
+
+  // Prepare form data for MailerLite
+  const formData = new FormData();
+  formData.append('fields[name]', userName);
+  formData.append('fields[email]', userEmail);
+
+  try {
+    // Send POST request to MailerLite asynchronously
+    await fetch('https://assets.mailerlite.com/jsonp/1727864/forms/162430887693125628/subscribe', {
+      method: 'POST',
+      body: formData,
+      mode: 'no-cors' // prevents CORS errors but response can't be read
+    });
+
+    // Show quiz section, hide lead form
+    leadCapture.classList.add('hidden');
+    quizSection.classList.remove('hidden');
+    quizSection.classList.add('slide-in');
+  } catch (error) {
+    alert('Error submitting your details. Please try again.');
+    console.error(error);
+  }
+});
+
+quizForm.addEventListener('submit', e => {
+  e.preventDefault();
+
+  const answers = [
+    quizForm.q1.value,
+    quizForm.q2.value,
+    quizForm.q3.value,
+    quizForm.q4.value,
+    quizForm.q5.value,
+  ];
+
+  if (answers.includes('')) {
+    alert('Please answer all questions.');
+    return;
+  }
+
+  const tally = { A: 0, B: 0, C: 0, D: 0 };
+  answers.forEach(ans => {
+    tally[ans] = (tally[ans] || 0) + 1;
+  });
+
+  const maxAnswer = Object.keys(tally).reduce((a, b) => (tally[a] >= tally[b] ? a : b));
+
+  const recommendations = booksByOutcome[maxAnswer];
+
+  let html = `<h2>Your Book Recommendations</h2>
+  <p>Hi ${userName}, based on your answers, here are 3 books to help you grow. Don’t miss the featured pick (hint: it’s Alex Hormozi’s book!)</p>
+  <div class="recommendation-list">`;
+
+  recommendations.forEach(book => {
+    if (book.featured) {
+      html += `
+        <div class="recommendation featured">
+          <h3>⭐ ${book.title}</h3>
+          <p>${book.desc}</p>
+          <a href="${book.link}" target="_blank" rel="noopener noreferrer" aria-label="Get your copy of ${book.title}">Get This Book</a>
+        </div>
+      `;
+    } else {
+      html += `
+        <div class="recommendation">
+          <h4>${book.title}</h4>
+          <p>${book.desc}</p>
+          <a href="${book.link}" target="_blank" rel="noopener noreferrer" aria-label="Get your copy of ${book.title}">Get This Book</a>
+        </div>
+      `;
     }
   });
 
-  // Keep your existing quiz handling logic intact:
-  const quizForm = document.getElementById('quizForm');
-  const leadCapture = document.getElementById('lead-capture');
-  const quizSection = document.getElementById('quiz-section');
-  const resultDiv = document.getElementById('result');
+  html += `<small>Thanks for taking the quiz! Check your email for exclusive bonuses and more.</small></div>`;
 
-  let userName = '';
-  let userEmail = '';
+  quizSection.classList.add('hidden');
+  resultDiv.innerHTML = html;
+  resultDiv.classList.remove('hidden');
+  resultDiv.classList.add('visible', 'slide-in');
+});
 
-  const booksByOutcome = {
-    /* your booksByOutcome data here (unchanged) */
-  };
-
-  quizForm.addEventListener('submit', e => {
-    e.preventDefault();
-
-    const answers = [
-      quizForm.q1.value,
-      quizForm.q2.value,
-      quizForm.q3.value,
-      quizForm.q4.value,
-      quizForm.q5.value,
-    ];
-
-    if (answers.includes('')) {
-      alert('Please answer all questions.');
-      return;
-    }
-
-    const tally = { A: 0, B: 0, C: 0, D: 0 };
-    answers.forEach(ans => {
-      tally[ans] = (tally[ans] || 0) + 1;
-    });
-
-    const maxAnswer = Object.keys(tally).reduce((a, b) => (tally[a] >= tally[b] ? a : b));
-
-    const recommendations = booksByOutcome[maxAnswer];
-
-    let html = `<h2>Your Book Recommendations</h2>
-    <p>Hi ${userName}, based on your answers, here are 3 books to help you grow. Don’t miss the featured pick (hint: it’s Alex Hormozi’s book!)</p>
-    <div class="recommendation-list">`;
-
-    recommendations.forEach(book => {
-      if (book.featured) {
-        html += `
-          <div class="recommendation featured">
-            <h3>⭐ ${book.title}</h3>
-            <p>${book.desc}</p>
-            <a href="${book.link}" target="_blank" rel="noopener noreferrer" aria-label="Get your copy of ${book.title}">Get This Book</a>
-          </div>
-        `;
-      } else {
-        html += `
-          <div class="recommendation">
-            <h4>${book.title}</h4>
-            <p>${book.desc}</p>
-            <a href="${book.link}" target="_blank" rel="noopener noreferrer" aria-label="Get your copy of ${book.title}">Get This Book</a>
-          </div>
-        `;
-      }
-    });
-
-    html += `<small>Thanks for taking the quiz! Check your email for exclusive bonuses and more.</small></div>`;
-
-    quizSection.classList.add('hidden');
-    resultDiv.innerHTML = html;
-    resultDiv.classList.remove('hidden');
-    resultDiv.classList.add('visible', 'slide-in');
-  });
 </script>
 
 </body>
